@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroMentor | Private Pilot Training</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">✈</div><div><strong>AeroMentor</strong><span>FLIGHT TRAINING</span></div></div>
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav-item active" data-page="dashboard"><span>⌂</span> Dashboard</button>
+      <button class="nav-item" data-page="acs"><span>▤</span> ACS Study <em>NEW</em></button>
+      <button class="nav-item" data-page="examiner"><span>◉</span> AI Examiner <small>DEMO</small></button>
+      <button class="nav-item" data-page="progress"><span>▥</span> My Progress</button>
+      <div class="sidebar-bottom"><div class="pilot-chip">✦ <span><b>Private Pilot</b><small>Airplane · Single-Engine Land</small></span></div><p>Independent study tool. Not affiliated with or endorsed by the FAA.</p></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div class="mobile-brand">✈ AeroMentor</div><div class="topbar-right"><span class="status-dot"></span> LOCAL DEMO <div class="avatar">P</div></div></header>
+
+      <section class="page active" id="dashboard">
+        <div class="eyebrow">YOUR FLIGHT TRAINING WORKSPACE</div>
+        <h1>Welcome to AeroMentor</h1>
+        <p class="subhead">Build knowledge, sharpen judgment, and prepare for your checkride.</p>
+        <div class="hero">
+          <div><div class="hero-kicker">YOUR CURRENT CERTIFICATE</div><h2>Private Pilot</h2><p>Airplane · Single-Engine Land (ASEL)</p><button class="primary-btn" data-go="acs">Continue ACS study <span>→</span></button></div>
+          <div class="hero-art"><div class="radar-ring r1"></div><div class="radar-ring r2"></div><div class="radar-ring r3"></div><div class="plane">✈</div><div class="radar-label">TRAINING AREA<br><b>ASEL</b></div></div>
+        </div>
+        <div class="section-heading"><div><h2>Your preparation</h2><p>A snapshot of your local practice activity.</p></div></div>
+        <div class="stats-grid">
+          <div class="stat-card"><span>TASK A ELEMENTS LOADED</span><strong>8</strong><small>5 Knowledge · 2 Risk Management · 1 Skill</small></div>
+          <div class="stat-card"><span>PRACTICE ATTEMPTS</span><strong id="dash-attempts">0</strong><small>Saved in this browser</small></div>
+          <div class="stat-card"><span>ACS TASKS BUILT</span><strong>1</strong><small>Of the full Private Pilot ACS</small></div>
+        </div>
+        <div class="notice"><b>Prototype status</b><p>The first ACS task is now loaded from the FAA-S-ACS-6C PDF you provided. The remaining tasks will be added in verified batches. Examiner grading is still a demonstration, not an AI assessment.</p></div>
+      </section>
+
+      <section class="page" id="acs">
+        <div class="eyebrow">FAA AIRMAN CERTIFICATION STANDARDS</div>
+        <h1>ACS Study</h1>
+        <p class="subhead">Private Pilot · Airplane Single-Engine Land</p>
+        <div class="source-banner"><div class="source-icon">✓</div><div><b>Source loaded: FAA-S-ACS-6C</b><p>Private Pilot for Airplane Category Airman Certification Standards · November 2023</p></div></div>
+        <div class="task-header"><div><span class="pill">AREA OF OPERATION I</span><h2>Preflight Preparation</h2><p>Task A · Pilot Qualifications</p></div><span class="verified">SOURCE-VERIFIED</span></div>
+        <div class="objective"><b>Task objective</b><p>To determine the applicant exhibits satisfactory knowledge, risk management, and skills associated with airman and medical certificates including privileges, limitations, currency, and operating as pilot-in-command as a private pilot.</p></div>
+        <div class="element-group"><div class="group-title"><span class="type-dot knowledge"></span><div><h3>Knowledge</h3><p>PA.I.A.K1–K5</p></div></div><div id="knowledge-list"></div></div>
+        <div class="element-group"><div class="group-title"><span class="type-dot risk"></span><div><h3>Risk Management</h3><p>PA.I.A.R1–R2</p></div></div><div id="risk-list"></div></div>
+        <div class="element-group"><div class="group-title"><span class="type-dot skill"></span><div><h3>Skills</h3><p>PA.I.A.S1</p></div></div><div id="skill-list"></div></div>
+        <div class="practice-panel"><div><span class="pill">PRACTICE</span><h2>Test your understanding</h2><p>These are AeroMentor practice prompts written to cover the listed ACS elements. They are not official FAA questions.</p></div><div id="practice-questions"></div></div>
+        <div class="footnote">ACS wording and element codes are transcribed from the supplied FAA-S-ACS-6C, printed page 2. Practice prompts are original study questions mapped to those elements.</div>
+      </section>
+
+      <section class="page" id="examiner">
+        <div class="eyebrow">ORAL EXAMINATION PRACTICE</div><h1>AI Examiner <span class="demo-pill">DEMO</span></h1>
+        <p class="subhead">Practice answering one question at a time. This version records your answer locally; it does not yet grade it with AI.</p>
+        <div class="exam-card"><div class="exam-meta"><span class="pill">PA.I.A.K4</span><span>KNOWLEDGE · PILOT QUALIFICATIONS</span></div><h2>What documents must you have available when exercising the privileges of a private pilot certificate?</h2><textarea id="answer" placeholder="Type your answer here..."></textarea><div class="exam-actions"><span id="answer-count">0 characters</span><button class="primary-btn" id="submit-answer">Save practice answer →</button></div><div id="submit-feedback" class="feedback"></div></div>
+      </section>
+
+      <section class="page" id="progress">
+        <div class="eyebrow">YOUR LEARNING ACTIVITY</div><h1>My Progress</h1><p class="subhead">Your practice activity is saved on this device in this browser.</p>
+        <div class="stats-grid"><div class="stat-card"><span>TOTAL ATTEMPTS</span><strong id="progress-attempts">0</strong><small>Practice answers submitted</small></div><div class="stat-card"><span>ACS TASKS STUDIED</span><strong>1</strong><small>Task A currently available</small></div><div class="stat-card"><span>AI-GRADED ANSWERS</span><strong>0</strong><small>AI grading not connected yet</small></div></div>
+        <div class="section-heading"><div><h2>Recent practice</h2><p>Your saved answers appear here.</p></div></div><div id="history" class="history-list"></div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
