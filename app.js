@@ -50,12 +50,36 @@ function showPage(id){
 }
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
-const answer=document.getElementById("answer");
+const examElement = document.getElementById("exam-element");
+const examCode = document.getElementById("exam-code");
+const examQuestionText = document.getElementById("exam-question-text");
+
+function updateExamQuestion() {
+  const selectedCode = examElement.value;
+  const selectedQuestion = taskA.questions.find(([code]) => code === selectedCode);
+
+  if (!selectedQuestion) return;
+
+  examCode.textContent = selectedCode;
+  examQuestionText.textContent = selectedQuestion[1];
+}
+
+examElement.addEventListener("change", updateExamQuestion);
+updateExamQuestion();
+
+const answer = document.getElementById("answer");
 answer.addEventListener("input",()=>document.getElementById("answer-count").textContent=answer.value.length+" characters");
 document.getElementById("submit-answer").addEventListener("click",()=>{
   const value=answer.value.trim(), feedback=document.getElementById("submit-feedback");
   if(!value){feedback.textContent="Type an answer before saving.";return}
-  const h=getHistory();h.push({question:"What documents must you have available when exercising the privileges of a private pilot certificate?",answer:value,date:new Date().toLocaleString()});saveHistory(h);
+  const h=getHistory();const selected = taskA.questions.find(([code]) => code === examElement.value);
+
+h.push({
+  code: examElement.value,
+  question: selected ? selected[1] : "Practice question",
+  answer: value,
+  date: new Date().toLocaleString()
+});saveHistory(h);
   feedback.textContent="Practice answer saved on this device. AI grading is not connected yet.";
   answer.value="";document.getElementById("answer-count").textContent="0 characters";refreshProgress();
 });
